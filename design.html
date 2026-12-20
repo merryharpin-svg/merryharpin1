@@ -45,6 +45,18 @@
       .ds-row.flip .ds-frame { order: 0; }
       .ds-row + .ds-row { margin-top: 3.5rem; }
     }
+    .ds-car { position: relative; }
+    .ds-track { display: flex; height: 100%; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; scroll-behavior: smooth; }
+    .ds-track::-webkit-scrollbar { display: none; }
+    .ds-track img { flex: 0 0 100%; scroll-snap-align: start; }
+    .ds-car:hover img { transform: none; }
+    .ds-arrow { position: absolute; top: 50%; transform: translateY(-50%); width: 2.4rem; height: 2.4rem; border: 0; border-radius: 50%; background: rgba(246, 242, 234, 0.85); color: var(--white); font-size: 1.5rem; line-height: 1; cursor: pointer; opacity: 0; transition: opacity .3s ease; }
+    .ds-arrow.prev { left: .8rem; } .ds-arrow.next { right: .8rem; }
+    .ds-car:hover .ds-arrow, .ds-arrow:focus-visible { opacity: 1; }
+    .ds-dots { position: absolute; bottom: .8rem; left: 0; right: 0; display: flex; justify-content: center; gap: .45rem; pointer-events: none; }
+    .ds-dots span { width: 6px; height: 6px; border-radius: 50%; background: rgba(43, 41, 37, 0.25); transition: background .3s ease; }
+    .ds-dots span.on { background: var(--white); }
+    @media (hover: none) { .ds-arrow { display: none; } }
     /* lightbox */
     .lb { position: fixed; inset: 0; background: rgba(246, 242, 234, 0.96); display: none; align-items: center; justify-content: center; z-index: 1000; padding: 2rem; cursor: zoom-out; }
     .lb.open { display: flex; }
@@ -111,44 +123,28 @@
 
       <div class="ds-group">
         <div class="ds-group-head">
-          <h2>MFA · Merry's Fine Art</h2>
-          <p>Packaging and product design for my own line of woodless graphite drawing pencils, made in Norwich, Connecticut.</p>
+          <h2>MFA</h2>
         </div>
 
         <article class="ds-row">
-          <div class="ds-frame"><img src="design-mfa-pencil-box.jpg" width="1600" height="1100" alt="MFA pencil set No. 01: a kraft sleeve with a cream label and red stamp, and a wooden tray holding four red woodless graphite pencils" data-cap="MFA · Pencil Set No. 01" loading="lazy" decoding="async"></div>
+          <div class="ds-frame ds-car" aria-roledescription="carousel" aria-label="MFA pencils">
+            <div class="ds-track">
+              <img src="design-mfa-pencil-box.jpg" width="1600" height="1100" alt="MFA Pencil Set No. 01: kraft sleeve with a cream label and red stamp over a wooden tray of four red woodless graphite pencils" data-cap="MFA · Pencil Set No. 01" loading="lazy" decoding="async">
+              <img src="design-mfa-pencils.jpg" width="1600" height="1100" alt="Five red MFA woodless graphite pencils standing upright" data-cap="MFA · Woodless graphite pencils" loading="lazy" decoding="async">
+              <img src="design-mfa-woodless-pencil-wide.jpg" width="2000" height="1333" alt="Product sheet for the MFA woodless drawing pencil in red lacquer, 6B and 4B" data-cap="MFA · Woodless drawing pencil, red lacquer" loading="lazy" decoding="async">
+            </div>
+            <button class="ds-arrow prev" aria-label="Previous image">&#8249;</button>
+            <button class="ds-arrow next" aria-label="Next image">&#8250;</button>
+            <div class="ds-dots"><span class="on"></span><span></span><span></span></div>
+          </div>
           <div class="ds-text">
-            <p class="ds-kind">Packaging</p>
+            <p class="ds-kind">Packaging · Product</p>
             <h3>Pencil Set No. 01</h3>
-            <p class="ds-desc">A kraft sleeve with a cream label and a red Norwich, CT stamp, over a wooden tray holding a set of four woodless graphite pencils.</p>
+            <p class="ds-desc">Woodless graphite in red lacquer.</p>
             <ul class="ds-specs">
-              <li><span>Set</span><span>Four pencils</span></li>
               <li><span>Grades</span><span>4B &amp; 6B</span></li>
-              <li><span>Materials</span><span>Kraft sleeve, wooden tray</span></li>
+              <li><span>Set</span><span>Four pencils</span></li>
             </ul>
-          </div>
-        </article>
-
-        <article class="ds-row flip">
-          <div class="ds-frame"><img src="design-mfa-woodless-pencil-wide.jpg" width="2000" height="1333" alt="Product sheet for the MFA woodless drawing pencil in red lacquer, in red 6B and barn red 4B with a small bird" data-cap="MFA · Woodless drawing pencil, red lacquer" loading="lazy" decoding="async"></div>
-          <div class="ds-text">
-            <p class="ds-kind">Product design</p>
-            <h3>Woodless Drawing Pencil</h3>
-            <p class="ds-desc">A solid graphite barrel in thin red lacquer with a white printed imprint, sharpened to a long point. It comes in two versions: red 6B, and barn red 4B with the bird.</p>
-            <ul class="ds-specs">
-              <li><span>Barrel</span><span>Solid graphite, round</span></li>
-              <li><span>Finish</span><span>Red lacquer, white imprint</span></li>
-              <li><span>Grades</span><span>4B · 6B</span></li>
-            </ul>
-          </div>
-        </article>
-
-        <article class="ds-row">
-          <div class="ds-frame"><img src="design-mfa-pencils.jpg" width="1600" height="1100" alt="Five red MFA woodless graphite pencils standing upright against a light wall" data-cap="MFA · Woodless graphite pencils" loading="lazy" decoding="async"></div>
-          <div class="ds-text">
-            <p class="ds-kind">Product shot</p>
-            <h3>The Pencils</h3>
-            <p class="ds-desc">The full line standing together, in red and barn red.</p>
           </div>
         </article>
       </div>
@@ -242,6 +238,17 @@
         dropdown.classList.remove('open');
         dropdownToggle.setAttribute('aria-expanded', 'false');
       }
+    });
+
+    document.querySelectorAll('.ds-car').forEach(car => {
+      const track = car.querySelector('.ds-track'), dots = car.querySelectorAll('.ds-dots span');
+      const go = d => track.scrollBy({ left: d * track.clientWidth });
+      car.querySelector('.prev').addEventListener('click', () => go(-1));
+      car.querySelector('.next').addEventListener('click', () => go(1));
+      track.addEventListener('scroll', () => {
+        const i = Math.round(track.scrollLeft / track.clientWidth);
+        dots.forEach((d, j) => d.classList.toggle('on', i === j));
+      }, { passive: true });
     });
 
     const lb = document.getElementById('lb'), lbImg = document.getElementById('lb-img'), lbCap = document.getElementById('lb-cap');
