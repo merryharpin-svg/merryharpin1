@@ -63,6 +63,21 @@
     .collection-header p { color:var(--gray); line-height:1.6; }
     .collection-header a { color:var(--pale-blue); }
   </style>
+<style>
+@font-face{font-family:'Merry Hand';src:url(merry-hand.woff2) format('woff2');font-display:swap}
+.cal-feature{min-height:100vh;min-height:100svh;padding:94px 5% 24px;display:flex;align-items:center;justify-content:center;gap:clamp(1.5rem,5vw,4.5rem)}
+.cal-feature .pic{flex:0 1 auto}
+.cal-feature .pic img{display:block;width:auto;height:min(76vh,640px);border-radius:2px}
+.cal-feature .say{text-align:center}
+.cal-feature .count{font-family:'Merry Hand',cursive;font-weight:400;font-size:clamp(3.3rem,7.2vw,6.2rem);white-space:nowrap;line-height:.95;color:#C9151F;transform:rotate(-2deg);margin-bottom:1.6rem}
+.cal-feature .what{font-family:var(--font-serif);font-size:clamp(1.35rem,2.4vw,1.9rem);line-height:1.3;color:var(--white-pure);margin-bottom:1.6rem;font-weight:400}
+.cal-feature.duck{background:#C9151F}
+.cal-feature.duck .pic img{height:auto;width:min(42vw,560px)}
+.cal-feature.duck .count,.cal-feature.duck .what{color:#D9EC52}
+.cal-feature.duck .btn{color:#D9EC52;border-color:#D9EC52}
+.cal-feature.duck .btn:hover{background:#D9EC52;color:#C9151F}
+@media(max-width:760px){.cal-feature{flex-direction:column-reverse;gap:1.4rem}.cal-feature .pic img{height:38vh}.cal-feature.duck .pic img{width:76vw}.cal-feature .count{margin-bottom:.9rem}.cal-feature .what{margin-bottom:1rem}}
+</style>
 </head>
 <body>
   <!-- Navigation -->
@@ -90,6 +105,16 @@
       </button>
     </div>
   </nav>
+
+  <!-- Calendar feature -->
+  <section class="cal-feature duck">
+    <a class="pic" href="calendar.html"><img width="1000" height="777" src="duck-head.webp" alt="Drawing of a duck with a brown head and yellow eye"></a>
+    <div class="say">
+      <p class="count">Only a few<br>calendars left</p>
+      <p class="what">Birds of New England 2027<br>$45</p>
+      <a href="calendar.html" class="btn">Get yours</a>
+    </div>
+  </section>
 
   <!-- Hero -->
   <header id="home" class="hero">
