@@ -52,6 +52,12 @@
     @keyframes artFade2 {
       0%, 52% { opacity: 0; } 60%, 84% { opacity: 1; } 92%, 100% { opacity: 0; }
     }
+    /* Rows that follow each drawing's own proportions */
+    .art-row { display: flex; gap: 1.75rem; }
+    .art-row + .art-row { margin-top: 2.5rem; }
+    .art-row .portfolio-item { flex: var(--a) 1 0; min-width: 0; }
+    .art-row .portfolio-item img { aspect-ratio: var(--a); object-fit: cover !important; }
+    @media (max-width: 680px) { .art-row { flex-direction: column; gap: 2rem; } .art-row + .art-row { margin-top: 2rem; } .art-row .portfolio-item { flex: none; } }
     .work-title { font-family:var(--font-serif); font-size:clamp(2.4rem,5vw,3.2rem); font-weight:400; line-height:1.1; }
     /* Work collections */
     .collection-nav { display:flex; flex-wrap:wrap; gap:.6rem 1.6rem; margin:-1.5rem 0 3rem; }
@@ -209,69 +215,82 @@
           <h3>Portraits &amp; Figures</h3>
           <p>Self-portraits and figure studies, drawn from life and the mirror.</p>
         </div>
-        <div class="portfolio-grid">
-          <article class="portfolio-item">
-            <div class="art-set art-set--cycle" aria-label="Self-Portrait, with detail views on hover">
-              <img src="IMG_1381_2.jpg" alt="Self-portrait in charcoal" loading="lazy" decoding="async">
-              <img src="IMG_1373.JPG" alt="Self-portrait, eyes detail" class="art-layer art-layer-1" loading="lazy" decoding="async">
-              <img src="IMG_1372.JPG" alt="Self-portrait, nose and mouth detail" class="art-layer art-layer-2" loading="lazy" decoding="async">
-              <span class="art-badge" aria-hidden="true">＋ detail</span>
-            </div>
-            <div class="portfolio-info">
-              <h3>Self-Portrait</h3>
-              <p>Charcoal · 2026</p>
-            </div>
-          </article>
-          <article class="portfolio-item">
-            <img src="IMG_1256.jpg" alt="Head and shoulders portrait in charcoal" loading="lazy" decoding="async">
-            <div class="portfolio-info">
-              <h3>Head and Shoulders</h3>
-              <p>Charcoal · 2026</p>
-            </div>
-          </article>
-          <article class="portfolio-item">
-            <img src="IMG_0084.jpg" alt="Self-portrait in graphite, signed Merry" loading="lazy" decoding="async">
-            <div class="portfolio-info">
-              <h3>Me, Merry</h3>
-              <p>Graphite pencil · 2026</p>
-            </div>
-          </article>
-          <article class="portfolio-item">
-            <img src="IMG_9840.jpg" alt="Line portrait with a brown pastel shape beside the face" loading="lazy" decoding="async">
-            <div class="portfolio-info">
-              <h3>Drawing for Mom</h3>
-              <p>Charcoal &amp; pastel · 2026</p>
-            </div>
-          </article>
-          <article class="portfolio-item">
-            <img src="IMG_1437_2.jpg" alt="Standing figure study in charcoal" loading="lazy" decoding="async">
-            <div class="portfolio-info">
-              <h3>Posing for Me</h3>
-              <p>Charcoal · 2026</p>
-            </div>
-          </article>
-          <article class="portfolio-item">
-            <img src="IMG_1972.jpg" alt="Standing figure study in graphite" loading="lazy" decoding="async">
-            <div class="portfolio-info">
-              <h3>Posing for Me, Graphite Study</h3>
-              <p>Graphite · 2026</p>
-            </div>
-          </article>
-          <article class="portfolio-item">
-            <img src="IMG_1053.jpg" alt="Seated figure in a kitchen" loading="lazy" decoding="async">
-            <div class="portfolio-info">
-              <h3>Posing</h3>
-              <p>Charcoal &amp; graphite</p>
-            </div>
-          </article>
-          <article class="portfolio-item">
-            <img src="hand-study.jpeg" alt="Study of the artist's hand" loading="lazy" decoding="async">
-            <div class="portfolio-info">
-              <h3>My Hand</h3>
-              <p>Charcoal &amp; graphite · 2026</p>
-            </div>
-          </article>
-                </div>
+        <div class="art-rows">
+          <div class="art-row">
+            <article class="portfolio-item" style="--a:1.107">
+              <div class="art-set art-set--cycle" aria-label="Self-Portrait, with detail views on hover">
+                <img src="portrait-self.jpg" alt="Self-portrait in charcoal" width="914" height="826" loading="lazy" decoding="async">
+                <img src="portrait-self-eyes.jpg" alt="Self-portrait, eyes detail" class="art-layer art-layer-1" loading="lazy" decoding="async">
+                <img src="portrait-self-mouth.jpg" alt="Self-portrait, nose and mouth detail" class="art-layer art-layer-2" loading="lazy" decoding="async">
+                <span class="art-badge" aria-hidden="true">＋ detail</span>
+              </div>
+              <div class="portfolio-info">
+                <h3>Self-Portrait</h3>
+                <p>Charcoal · 2026</p>
+              </div>
+            </article>
+            <article class="portfolio-item" style="--a:0.800">
+              <img src="portrait-head-shoulders.jpg" alt="Head and shoulders portrait in charcoal" width="828" height="1035" loading="lazy" decoding="async">
+              <div class="portfolio-info">
+                <h3>Head and Shoulders</h3>
+                <p>Charcoal · 2026</p>
+              </div>
+            </article>
+            <article class="portfolio-item" style="--a:0.800">
+              <img src="portrait-me-merry.jpg" alt="Self-portrait in graphite, signed Merry" width="640" height="800" loading="lazy" decoding="async">
+              <div class="portfolio-info">
+                <h3>Me, Merry</h3>
+                <p>Graphite pencil · 2026</p>
+              </div>
+            </article>
+          </div>
+          <div class="art-row">
+            <article class="portfolio-item" style="--a:1.146">
+              <img src="portrait-for-mom.jpg" alt="Line portrait with a brown pastel shape beside the face" width="880" height="768" loading="lazy" decoding="async">
+              <div class="portfolio-info">
+                <h3>Drawing for Mom</h3>
+                <p>Charcoal &amp; pastel · 2026</p>
+              </div>
+            </article>
+            <article class="portfolio-item" style="--a:0.720">
+              <img src="figure-posing-charcoal.jpg" alt="Standing figure study in charcoal" width="770" height="1070" loading="lazy" decoding="async">
+              <div class="portfolio-info">
+                <h3>Posing for Me</h3>
+                <p>Charcoal · 2026</p>
+              </div>
+            </article>
+            <article class="portfolio-item" style="--a:0.729">
+              <img src="figure-posing-graphite.jpg" alt="Standing figure study in graphite" width="700" height="960" loading="lazy" decoding="async">
+              <div class="portfolio-info">
+                <h3>Posing for Me, Graphite Study</h3>
+                <p>Graphite · 2026</p>
+              </div>
+            </article>
+          </div>
+          <div class="art-row">
+            <article class="portfolio-item" style="--a:1.297">
+              <img src="figure-reading-couch.jpg" alt="Charcoal drawing of a figure reading a book on a couch" width="1400" height="1079" loading="lazy" decoding="async">
+              <div class="portfolio-info">
+                <h3>Reading on the Couch</h3>
+                <p>Charcoal</p>
+              </div>
+            </article>
+            <article class="portfolio-item" style="--a:1.469">
+              <img src="figure-posing-kitchen.jpg" alt="Seated figure in a kitchen" width="1105" height="752" loading="lazy" decoding="async">
+              <div class="portfolio-info">
+                <h3>Posing</h3>
+                <p>Charcoal &amp; graphite</p>
+              </div>
+            </article>
+            <article class="portfolio-item" style="--a:0.774">
+              <img src="study-hand.jpg" alt="Study of the artist's hand" width="720" height="930" loading="lazy" decoding="async">
+              <div class="portfolio-info">
+                <h3>My Hand</h3>
+                <p>Charcoal &amp; graphite · 2026</p>
+              </div>
+            </article>
+          </div>
+        </div>
       </div>
 
       <!-- Collection: Interiors & Everyday Life -->
