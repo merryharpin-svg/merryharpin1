@@ -22,47 +22,6 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Outfit:wght@300;400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
-  <style>
-    /* Hover-to-see-detail image set (used for multi-view pieces) */
-    .art-set { position: relative; display: block; overflow: hidden; }
-    .art-set > img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: contain; }
-    .art-set .art-layer { background: #ebe5d9; object-fit: contain !important; }
-    .art-set .art-layer {
-      position: absolute; inset: 0; width: 100%; height: 100%;
-      object-fit: cover; opacity: 0; transition: opacity .6s ease;
-    }
-    .art-badge {
-      position: absolute; top: 10px; right: 10px;
-      font-family: 'Outfit', sans-serif; font-size: .68rem; letter-spacing: .06em;
-      text-transform: uppercase; color: #fff; background: rgba(10,10,10,.55);
-      padding: 4px 9px; border-radius: 2px; opacity: 0;
-      transition: opacity .4s ease; pointer-events: none;
-    }
-    .art-set:hover .art-badge { opacity: 1; }
-    @media (hover: hover) {
-      /* Multi-detail tiles cycle through two detail views */
-      .art-set--cycle:hover .art-layer-1 { animation: artFade1 7s ease-in-out infinite; }
-      .art-set--cycle:hover .art-layer-2 { animation: artFade2 7s ease-in-out infinite; }
-      /* Single-detail tiles fade to the detail and hold while hovered */
-      .art-set--single:hover .art-layer-1 { opacity: 1; }
-    }
-    @keyframes artFade1 {
-      0%, 14% { opacity: 0; } 22%, 44% { opacity: 1; } 52%, 100% { opacity: 0; }
-    }
-    @keyframes artFade2 {
-      0%, 52% { opacity: 0; } 60%, 84% { opacity: 1; } 92%, 100% { opacity: 0; }
-    }
-    /* Work collections */
-    .collection-nav { display:flex; flex-wrap:wrap; gap:.6rem 1.6rem; margin:-1.5rem 0 3rem; }
-    .collection-nav a { font-size:.8rem; letter-spacing:.12em; text-transform:uppercase; color:var(--gray); transition:color .25s ease; }
-    .collection-nav a:hover { color:var(--pale-blue); }
-    .collection { scroll-margin-top:90px; }
-    .collection + .collection { margin-top:5rem; }
-    .collection-header { margin-bottom:2rem; max-width:620px; }
-    .collection-header h3 { font-family:var(--font-serif); font-size:1.9rem; font-weight:400; color:var(--white-pure); margin-bottom:.4rem; }
-    .collection-header p { color:var(--gray); line-height:1.6; }
-    .collection-header a { color:var(--pale-blue); }
-  </style>
 </head>
 <body>
   <!-- Navigation -->
@@ -71,7 +30,7 @@
       <a href="index.html" class="logo">Merry Harpin</a>
       <ul class="nav-links">
        <li><a href="index.html#about">About</a></li>
-<li><a href="index.html#work">Work</a></li>
+<li><a href="work.html">Work</a></li>
 <li><a href="photography.html">Photography</a></li>
         <li><a href="design.html">Design</a></li>
         <li class="has-dropdown">
@@ -97,7 +56,7 @@
       <p class="hero-eyebrow">Artist</p>
       <h1>Merry Harpin</h1>
       <p class="hero-tagline">A pupil of Beauty</p>
-      <a href="#work" class="btn">View Work</a>
+      <a href="work.html" class="btn">View Work</a>
     </div>
     <div class="hero-line"></div>
   </header>
@@ -126,244 +85,34 @@ For as long as she can remember, Harpin has been fascinated by beauty. It feels 
     </div>
   </section>
 
-  <!-- Work -->
+  <!-- Work: a small selection, full collections live on work.html -->
   <section id="work" class="section work">
     <div class="container">
       <div class="section-header">
         <span class="section-number">02</span>
         <h2>Work</h2>
       </div>
-      <nav class="collection-nav" aria-label="Collections">
-        <a href="#birds">Birds</a>
-        <a href="#portraits">Portraits &amp; Figures</a>
-        <a href="#everyday">Interiors &amp; Everyday Life</a>
-      </nav>
-
-      <!-- Collection: Birds -->
-      <div class="collection" id="birds">
-        <div class="collection-header">
-          <h3>Birds</h3>
-          <p>Birds I watch on my walks and travels, and the drawings behind my <a href="calendar.html">Birds of New England 2027</a> calendar.</p>
-        </div>
-        <div class="portfolio-grid">
-          <article class="portfolio-item">
-            <img src="bird-goldfinch-scan.jpg" alt="American goldfinch perched on a thin branch beside young leaves" loading="lazy" decoding="async">
+      <div class="portfolio-grid">
+          <a class="portfolio-item" href="work.html#birds">
+            <img src="snowy-owl.jpg" alt="Snowy owl with yellow eyes perched on a pine branch" loading="lazy" decoding="async">
             <div class="portfolio-info">
-              <h3>American Goldfinch</h3>
-              <p>Charcoal &amp; pastel</p>
+              <h3>Birds</h3>
             </div>
-          </article>
-          <article class="portfolio-item">
-            <img src="bird-duck-scan.jpg" alt="Duck with a brown head and yellow eye swimming on blue water" loading="lazy" decoding="async">
+          </a>
+          <a class="portfolio-item" href="work.html#portraits">
+            <img src="IMG_1381_2.jpg" alt="Self-portrait in charcoal" loading="lazy" decoding="async">
             <div class="portfolio-info">
-              <h3>Common Goldeneye (Female)</h3>
-              <p>Charcoal &amp; pastel</p>
+              <h3>Portraits &amp; Figures</h3>
             </div>
-          </article>
-          <article class="portfolio-item">
-            <img src="IMG_1198.JPG" alt="Cedar waxwing perched on a branch with berries" loading="lazy" decoding="async">
-            <div class="portfolio-info">
-              <h3>Cedar Waxwing</h3>
-              <p>18 × 24 · Charcoal, graphite &amp; chalk pastel · 2026</p>
-            </div>
-          </article>
-          <article class="portfolio-item">
-            <div class="art-set art-set--single" aria-label="Hooded Merganser, with a detail view on hover">
-              <img src="IMG_1662.jpg" alt="Hooded merganser swimming" loading="lazy" decoding="async">
-              <img src="IMG_1660.jpg" alt="Hooded merganser, detail" class="art-layer art-layer-1" loading="lazy" decoding="async">
-              <span class="art-badge" aria-hidden="true">＋ detail</span>
-            </div>
-            <div class="portfolio-info">
-              <h3>Hooded Merganser</h3>
-              <p>Charcoal · 2026</p>
-            </div>
-          </article>
-          <article class="portfolio-item">
-            <img src="hooded-merganser.jpg" alt="Male hooded merganser swimming, in charcoal with soft colour on its side" loading="lazy" decoding="async">
-            <div class="portfolio-info">
-              <h3>Hooded Merganser II</h3>
-              <p>Charcoal &amp; pastel</p>
-            </div>
-          </article>
-          <article class="portfolio-item">
-            <div class="art-set art-set--cycle" aria-label="Double-crested Cormorant study, with detail views on hover">
-              <img src="IMG_1517.jpg" alt="Double-crested cormorant, charcoal study" loading="lazy" decoding="async">
-              <img src="IMG_1485.jpg" alt="Double-crested cormorant, head detail" class="art-layer art-layer-1" loading="lazy" decoding="async">
-              <img src="IMG_1482.jpg" alt="Double-crested cormorant, eye detail" class="art-layer art-layer-2" loading="lazy" decoding="async">
-              <span class="art-badge" aria-hidden="true">＋ detail</span>
-            </div>
-            <div class="portfolio-info">
-              <h3>Double-crested Cormorant, Study</h3>
-              <p>Charcoal, chalk pastel · 2026</p>
-            </div>
-          </article>
-          <article class="portfolio-item">
-            <img src="cormorant-on-rock.jpg" alt="Double-crested cormorant standing on a rock, in charcoal with a yellow throat, signed Merry Harpin" loading="lazy" decoding="async">
-            <div class="portfolio-info">
-              <h3>Double-crested Cormorant</h3>
-              <p>Charcoal &amp; pastel</p>
-            </div>
-          </article>
-                  <article class="portfolio-item">
-            <img src="crow-on-rock.jpg" alt="Crow standing on a rock against a pale blue sky" loading="lazy" decoding="async">
-            <div class="portfolio-info">
-              <h3>Crow</h3>
-              <p>Charcoal &amp; pastel</p>
-            </div>
-          </article>
-        </div>
-      </div>
-
-      <!-- Collection: Portraits & Figures -->
-      <div class="collection" id="portraits">
-        <div class="collection-header">
-          <h3>Portraits &amp; Figures</h3>
-          <p>Self-portraits and figure studies, drawn from life and the mirror.</p>
-        </div>
-        <div class="portfolio-grid">
-          <article class="portfolio-item">
-            <div class="art-set art-set--cycle" aria-label="Self-Portrait, with detail views on hover">
-              <img src="IMG_1381_2.jpg" alt="Self-portrait in charcoal" loading="lazy" decoding="async">
-              <img src="IMG_1373.JPG" alt="Self-portrait, eyes detail" class="art-layer art-layer-1" loading="lazy" decoding="async">
-              <img src="IMG_1372.JPG" alt="Self-portrait, nose and mouth detail" class="art-layer art-layer-2" loading="lazy" decoding="async">
-              <span class="art-badge" aria-hidden="true">＋ detail</span>
-            </div>
-            <div class="portfolio-info">
-              <h3>Self-Portrait</h3>
-              <p>Charcoal · 2026</p>
-            </div>
-          </article>
-          <article class="portfolio-item">
-            <img src="IMG_1256.jpg" alt="Head and shoulders portrait in charcoal" loading="lazy" decoding="async">
-            <div class="portfolio-info">
-              <h3>Head and Shoulders</h3>
-              <p>Charcoal · 2026</p>
-            </div>
-          </article>
-          <article class="portfolio-item">
-            <img src="IMG_0084.jpg" alt="Self-portrait in graphite, signed Merry" loading="lazy" decoding="async">
-            <div class="portfolio-info">
-              <h3>Me, Merry</h3>
-              <p>Graphite pencil · 2026</p>
-            </div>
-          </article>
-          <article class="portfolio-item">
-            <img src="IMG_9840.jpg" alt="Line portrait with a brown pastel shape beside the face" loading="lazy" decoding="async">
-            <div class="portfolio-info">
-              <h3>Drawing for Mom</h3>
-              <p>Charcoal &amp; pastel · 2026</p>
-            </div>
-          </article>
-          <article class="portfolio-item">
-            <img src="IMG_1437_2.jpg" alt="Standing figure study in charcoal" loading="lazy" decoding="async">
-            <div class="portfolio-info">
-              <h3>Posing for Me</h3>
-              <p>Charcoal · 2026</p>
-            </div>
-          </article>
-          <article class="portfolio-item">
-            <img src="IMG_1972.jpg" alt="Standing figure study in graphite" loading="lazy" decoding="async">
-            <div class="portfolio-info">
-              <h3>Posing for Me, Graphite Study</h3>
-              <p>Graphite · 2026</p>
-            </div>
-          </article>
-          <article class="portfolio-item">
-            <img src="IMG_1053.jpg" alt="Seated figure in a kitchen" loading="lazy" decoding="async">
-            <div class="portfolio-info">
-              <h3>Posing</h3>
-              <p>Charcoal &amp; graphite</p>
-            </div>
-          </article>
-          <article class="portfolio-item">
-            <img src="hand-study.jpeg" alt="Study of the artist's hand" loading="lazy" decoding="async">
-            <div class="portfolio-info">
-              <h3>My Hand</h3>
-              <p>Charcoal &amp; graphite · 2026</p>
-            </div>
-          </article>
-                </div>
-      </div>
-
-      <!-- Collection: Interiors & Everyday Life -->
-      <div class="collection" id="everyday">
-        <div class="collection-header">
-          <h3>Interiors &amp; Everyday Life</h3>
-          <p></p>
-        </div>
-        <div class="portfolio-grid">
-          <article class="portfolio-item">
+          </a>
+          <a class="portfolio-item" href="work.html#everyday">
             <img src="IMG_1176.JPG" alt="Cups on a table, charcoal on newsprint" loading="lazy" decoding="async">
             <div class="portfolio-info">
-              <h3>Cups</h3>
-              <p>Charcoal on newsprint · 2026</p>
+              <h3>Interiors &amp; Everyday Life</h3>
             </div>
-          </article>
-          <article class="portfolio-item">
-            <img src="chair-in-massachusetts.jpg" alt="A chair in a Massachusetts room" loading="lazy" decoding="async">
-            <div class="portfolio-info">
-              <h3>Chair in Massachusetts</h3>
-              <p>Charcoal on newsprint · May 2026</p>
-            </div>
-          </article>
-          <article class="portfolio-item">
-            <img src="IMG_1062.JPG" alt="Bedroom interior in Forestdale, Massachusetts" loading="lazy" decoding="async">
-            <div class="portfolio-info">
-              <h3>Bedroom in Forestdale, MA</h3>
-              <p>Charcoal · July 2026</p>
-            </div>
-          </article>
-          <article class="portfolio-item">
-            <img src="IMG_1186.JPG" alt="The artist's living room" loading="lazy" decoding="async">
-            <div class="portfolio-info">
-              <h3>My Living Room</h3>
-              <p>Charcoal on newsprint · 2026</p>
-            </div>
-          </article>
-          <article class="portfolio-item">
-            <img src="IMG_1210.JPG" alt="Figure in a hat in front of the Bay Bridge" loading="lazy" decoding="async">
-            <div class="portfolio-info">
-              <h3>Merry and the Bay Bridge</h3>
-              <p>Charcoal on newsprint · 2026</p>
-            </div>
-          </article>
-          <article class="portfolio-item">
-            <img src="IMG_0734_2.jpg" alt="Woman walking on a city street" loading="lazy" decoding="async">
-            <div class="portfolio-info">
-              <h3>Woman in the Street</h3>
-              <p>Charcoal · 2026</p>
-            </div>
-          </article>
-                  <article class="portfolio-item">
-            <img src="sunflower.jpg" alt="Sunflower drawn in smudged charcoal" loading="lazy" decoding="async">
-            <div class="portfolio-info">
-              <h3>Sunflower</h3>
-              <p>Charcoal</p>
-            </div>
-          </article>
-          <article class="portfolio-item">
-            <img src="dresser-and-mirror.jpg" alt="Dresser with a lamp and an arched mirror" loading="lazy" decoding="async">
-            <div class="portfolio-info">
-              <h3>Dresser and Mirror</h3>
-              <p>Charcoal</p>
-            </div>
-          </article>
-          <article class="portfolio-item">
-            <img src="merrys-dinner.jpg" alt="Notebook sketch titled Merry's Dinner: eggplant shakshuka and boiled rutabaga" loading="lazy" decoding="async">
-            <div class="portfolio-info">
-              <h3>Merry's Dinner</h3>
-              <p>Graphite &amp; colored pencil</p>
-            </div>
-          </article>
-          <article class="portfolio-item">
-            <img src="merrys-smoothie.jpg" alt="Charcoal and blue pastel drawing of a smoothie in a glass, with the ingredients written beside it" loading="lazy" decoding="async">
-            <div class="portfolio-info">
-              <h3>Merry's Smoothie</h3>
-              <p>Charcoal &amp; pastel</p>
-            </div>
-          </article>
-        </div>
+          </a>
       </div>
+      <p style="text-align:center; margin-top:3rem;"><a href="work.html" class="btn">View All Work</a></p>
     </div>
   </section>
 
