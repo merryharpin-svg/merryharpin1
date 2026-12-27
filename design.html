@@ -57,6 +57,17 @@
     .ds-dots span { width: 6px; height: 6px; border-radius: 50%; background: rgba(43, 41, 37, 0.25); transition: background .3s ease; }
     .ds-dots span.on { background: var(--white); }
     @media (hover: none) { .ds-arrow { display: none; } }
+    /* Project layout: one large image, one quiet title */
+    .dz-project { margin-bottom: 9rem; scroll-margin-top: 6rem; }
+    .dz .ds-frame { aspect-ratio: var(--r); }
+    .dz .ds-frame img { object-position: 50% var(--p); }
+    .dz-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-top: 1.5rem; }
+    .dz-title { padding-top: .4rem; }
+    .dz-title h2 { font-family: var(--font-serif); font-size: clamp(1.9rem, 3vw, 2.6rem); font-weight: 400; line-height: 1.15; color: var(--white-pure); }
+    .dz-title p { color: var(--gray); margin-top: .5rem; line-height: 1.6; max-width: 24em; }
+    .dz-contact { text-align: center; padding-bottom: 7rem; }
+    .dz-contact a { font-family: var(--font-serif); font-size: 1.5rem; color: var(--white-pure); border-bottom: 1px solid currentColor; padding-bottom: 2px; }
+    @media (max-width: 760px) { .dz-project { margin-bottom: 5rem; } .dz-row { grid-template-columns: 1fr; gap: 1rem; margin-top: 1rem; } .dz-half { order: -1; } }
     /* lightbox */
     .lb { position: fixed; inset: 0; background: rgba(246, 242, 234, 0.96); display: none; align-items: center; justify-content: center; z-index: 1000; padding: 2rem; cursor: zoom-out; }
     .lb.open { display: flex; }
@@ -93,77 +104,36 @@
   <header class="ds-hero">
     <div class="container">
       <h1>Design</h1>
-      <p>Label, packaging, product and apparel design, built around my drawings.</p>
+      <p>Labels, packaging and apparel that begin as drawings.</p>
     </div>
   </header>
 
-  <section class="section" style="padding-top: 0;">
-    <div class="container">
-      <div class="ds-group">
-        <div class="ds-group-head">
-          <h2>Le Cormoran</h2>
-          <p>Beer can labels built around the charcoal cormorant from my Birds of New England 2027 calendar.</p>
-        </div>
-
-        <article class="ds-row">
-          <div class="ds-frame"><img src="design-le-cormoran-cans.jpg" width="2000" height="1333" alt="Four beer can label concepts for Le Cormoran, each with Merry Harpin's charcoal drawing of a double-crested cormorant" data-cap="Le Cormoran · beer can label concepts" loading="lazy" decoding="async"></div>
-          <div class="ds-text">
-            <p class="ds-kind">Label design</p>
-            <h3>Beer Can Concepts</h3>
-            <p class="ds-desc">A bière de garde in four directions: a navy panel, a header band, a wave band inspired by an old French mug, and a plaid band.</p>
-            <ul class="ds-specs">
-              <li><span>Style</span><span>Bière de garde</span></li>
-              <li><span>Drawing</span><span>Charcoal cormorant</span></li>
-              <li><span>Format</span><span>16 oz can</span></li>
-            </ul>
-          </div>
-        </article>
+  <main class="dz container">
+    <section class="dz-project" id="mfa">
+      <div class="ds-frame dz-hero" style="--r:1600/960; --p:68%;"><img src="design-mfa-pencil-box.jpg" width="1600" height="1100" alt="MFA pencils: kraft sleeve with a cream label and red stamp over a wooden tray of four red woodless graphite pencils" data-cap="MFA Pencils" decoding="async"></div>
+      <div class="dz-row">
+        <div class="dz-title"><h2>MFA Pencils</h2><p>Woodless graphite in red lacquer, 4B &amp; 6B.</p></div>
+        <div class="ds-frame dz-half" style="--r:4/3; --p:50%;"><img src="design-mfa-pencils.jpg" width="1600" height="1100" alt="Five red MFA woodless graphite pencils standing upright" data-cap="MFA Pencils" loading="lazy" decoding="async"></div>
       </div>
+    </section>
 
-      <div class="ds-group" id="mfa" style="scroll-margin-top: 6rem;">
-        <article class="ds-row">
-          <div class="ds-frame ds-car" aria-roledescription="carousel" aria-label="MFA pencils">
-            <div class="ds-track">
-              <img src="design-mfa-pencil-box.jpg" width="1600" height="1100" alt="MFA Pencil Set No. 01: kraft sleeve with a cream label and red stamp over a wooden tray of four red woodless graphite pencils" data-cap="MFA · Pencil Set No. 01" loading="lazy" decoding="async">
-              <img src="design-mfa-pencils.jpg" width="1600" height="1100" alt="Five red MFA woodless graphite pencils standing upright" data-cap="MFA · Woodless graphite pencils" loading="lazy" decoding="async">
-              <img src="design-mfa-woodless-pencil-wide.jpg" width="2000" height="1333" alt="Product sheet for the MFA woodless drawing pencil in red lacquer, 6B and 4B" data-cap="MFA · Woodless drawing pencil, red lacquer" loading="lazy" decoding="async">
-            </div>
-            <button class="ds-arrow prev" aria-label="Previous image">&#8249;</button>
-            <button class="ds-arrow next" aria-label="Next image">&#8250;</button>
-            <div class="ds-dots"><span class="on"></span><span></span><span></span></div>
-          </div>
-          <div class="ds-text">
-            <h2 style="font-family:var(--font-serif); font-weight:400; font-size:clamp(1.9rem,3vw,2.5rem); line-height:1.2;">MFA Pencils</h2>
-          </div>
-        </article>
+    <section class="dz-project" id="le-cormoran">
+      <div class="ds-frame dz-hero" style="--r:2000/925; --p:61.5%;"><img src="design-le-cormoran-cans.jpg" width="2000" height="1333" alt="Four beer can label concepts for Le Cormoran, each with Merry Harpin's charcoal drawing of a double-crested cormorant" data-cap="Le Cormoran" loading="lazy" decoding="async"></div>
+      <div class="dz-row">
+        <div class="dz-title"><h2>Le Cormoran</h2><p>Beer can labels, built around my charcoal cormorant.</p></div>
+        <div class="ds-frame dz-half" style="--r:4/3; --p:50%;"><img src="design-cormorant-drawing.jpg" width="1200" height="899" alt="The original charcoal drawing: a double-crested cormorant standing on a rock" data-cap="The original drawing" loading="lazy" decoding="async"></div>
       </div>
+    </section>
 
-      <div class="ds-group">
-        <div class="ds-group-head">
-          <h2>Cormorant Apparel Co.</h2>
-          <p>Apparel for birders, built around the same charcoal cormorant and ready for the coast.</p>
-        </div>
-
-        <article class="ds-row">
-          <div class="ds-frame"><img src="design-cormorant-lookbook-01.jpg" width="2000" height="1333" alt="Cormorant Apparel Co. Lookbook 01, Colors of the Cormorant: six garments in sea teal, cream, charcoal, olive and black, each with the cormorant" data-cap="Cormorant Apparel Co. · Lookbook 01" loading="lazy" decoding="async"></div>
-          <div class="ds-text">
-            <p class="ds-kind">Lookbook</p>
-            <h3>Lookbook 01 · Colors of the Cormorant</h3>
-            <p class="ds-desc">Six pieces: an embroidered long-sleeve, a logo crewneck, a bird hoodie, a dry-fit sun hoodie, a puffer vest and a black crewneck.</p>
-            <ul class="ds-specs">
-              <li><span>Pieces</span><span>Six</span></li>
-              <li><span>Palette</span><span>Sea teal, ochre, charcoal</span></li>
-              <li><span>Drawing</span><span>Charcoal cormorant</span></li>
-            </ul>
-          </div>
-        </article>
+    <section class="dz-project" id="cormorant-apparel">
+      <div class="ds-frame dz-hero" style="--r:2000/1333; --p:50%;"><img src="design-cormorant-lookbook-01.jpg" width="2000" height="1333" alt="Cormorant Apparel Co. Lookbook 01, Colors of the Cormorant: six garments in sea teal, cream, charcoal, olive and black, each with the cormorant" data-cap="Cormorant Apparel Co." loading="lazy" decoding="async"></div>
+      <div class="dz-row">
+        <div class="dz-title"><h2>Cormorant Apparel Co.</h2><p>Apparel for birders, from the same drawing.</p></div>
       </div>
+    </section>
 
-      <div class="ds-note">
-        <p>Interested in label, packaging, apparel or brand work? <a href="index.html#contact">Get in touch</a>.</p>
-      </div>
-    </div>
-  </section>
+    <p class="dz-contact"><a href="index.html#contact">Get in touch</a></p>
+  </main>
 
   <footer class="footer">
     <div class="container">
