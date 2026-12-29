@@ -455,6 +455,58 @@ ul {
   color: var(--pale-blue-muted);
 }
 
+.mailing-list {
+  max-width: 380px;
+  margin: 0 auto 2.25rem;
+}
+
+.mailing-list label {
+  display: block;
+  margin-bottom: 0.8rem;
+  font-family: var(--font-serif);
+  font-size: 1.35rem;
+  color: var(--white-pure);
+}
+
+.mailing-list-row {
+  display: flex;
+}
+
+.mailing-list input {
+  flex: 1;
+  min-width: 0;
+  padding: 0.75rem 1rem;
+  border: 1px solid rgba(43, 41, 37, 0.3);
+  border-right: none;
+  border-radius: 0;
+  background: transparent;
+  color: var(--white);
+  font-family: var(--font-sans);
+  font-size: 1rem;
+}
+
+.mailing-list input:focus-visible {
+  outline: 2px solid var(--pale-blue);
+  outline-offset: -1px;
+}
+
+.mailing-list button {
+  padding: 0.75rem 1.25rem;
+  border: 1px solid var(--pale-blue);
+  border-radius: 0;
+  background: var(--pale-blue);
+  color: var(--black);
+  font-family: var(--font-sans);
+  font-size: 0.9rem;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.mailing-list button:hover {
+  background: var(--white-pure);
+  border-color: var(--white-pure);
+}
+
 /* ========== RESPONSIVE ========== */
 @media (max-width: 900px) {
   .about-grid {
